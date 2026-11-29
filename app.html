@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gülsüm • 22. Yaş Günü</title>
+  <meta name="description" content="Gülsüm için hazırlanmış özel 22. yaş günü anı deneyimi." />
+  <meta name="theme-color" content="#541C2B" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===================================================
+       1. PRE-ACTIVATION COUNTDOWN VIEW
+       =================================================== -->
+  <section id="countdown-view" class="countdown-view" aria-live="polite">
+    <canvas id="countdown-canvas" aria-hidden="true"></canvas>
+    <div class="countdown-card">
+      <p class="countdown-kicker">Bir sürpriz seni bekliyor...</p>
+      <h1 class="countdown-name">GÜLSÜM</h1>
+      <p class="countdown-lead">Gülsüm için özel bir gün yaklaşıyor.</p>
+
+      <div class="countdown-grid" role="timer" aria-label="Doğum günü geri sayımı">
+        <div class="countdown-unit">
+          <span id="cd-days" class="countdown-value">--</span>
+          <span class="countdown-label">Gün</span>
+        </div>
+        <div class="countdown-unit">
+          <span id="cd-hours" class="countdown-value">--</span>
+          <span class="countdown-label">Saat</span>
+        </div>
+        <div class="countdown-unit">
+          <span id="cd-minutes" class="countdown-value">--</span>
+          <span class="countdown-label">Dakika</span>
+        </div>
+        <div class="countdown-unit">
+          <span id="cd-seconds" class="countdown-value">--</span>
+          <span class="countdown-label">Saniye</span>
+        </div>
+      </div>
+
+      <div class="countdown-meta">
+        <span><span id="sync-dot" class="sync-dot"></span><span id="sync-status-text">Türkiye saati (Europe/Istanbul • UTC+3)</span></span>
+        <span id="activation-date-label">Açılış: 03.12.2026 00:00:00</span>
+      </div>
+
+      <div class="countdown-skip-wrap" style="flex-direction:column;align-items:center;gap:0.55rem;">
+        <button id="skip-countdown-btn" class="btn-skip-countdown" type="button">
+          Sürprizi Şimdi Keşfet ✨
+        </button>
+        <button class="btn-outline logout-trigger" type="button" style="color:var(--ivory);border-color:rgba(213,176,120,0.35);background:rgba(255,255,255,0.06);padding:0.5rem 1.15rem;font-size:0.82rem;">
+          Çıkış Yap
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       2. CINEMATIC OPENING VIEW
+       =================================================== -->
+  <section id="opening-view" class="opening-view hidden" aria-label="Doğum günü açılış sahnesi">
+    <canvas id="opening-canvas" aria-hidden="true"></canvas>
+    <div id="opening-glow" class="opening-glow" aria-hidden="true"></div>
+
+    <div class="opening-content">
+      <svg id="opening-flower" class="opening-flower" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M40 12C45 22 55 24 58 34C61 44 50 54 40 54C30 54 19 44 22 34C25 24 35 22 40 12Z" stroke="#E8CA96" stroke-width="1.6" fill="rgba(201,135,152,0.22)" />
+        <path d="M40 20C43 27 49 29 51 36C53 42 46 48 40 48C34 48 27 42 29 36C31 29 37 27 40 20Z" stroke="#D5B078" stroke-width="1.3" fill="rgba(213,176,120,0.16)" />
+        <path d="M40 54V70" stroke="#D5B078" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+
+      <h1 id="opening-name" class="opening-name">GÜLSÜM</h1>
+      <p id="opening-line-1" class="opening-line-1">Bugün senin günün Gülsüm...</p>
+      <p id="opening-line-2" class="opening-line-2">İyi ki doğdun Gülsüm!</p>
+      <p id="opening-line-3" class="opening-line-3">22. yaşın kutlu olsun.</p>
+    </div>
+
+    <button id="opening-skip-btn" class="opening-skip" type="button">Anılara Geç →</button>
+  </section>
+
+  <!-- ===================================================
+       3. MAIN BIRTHDAY EXPERIENCE
+       =================================================== -->
+  <main id="main-experience" class="hidden">
+    <!-- Floating Top Utility Bar -->
+    <div class="top-utility-bar">
+      <div class="utility-pill" aria-live="polite">
+        <span>♥</span>
+        <span id="hearts-progress-pill">5 sürprizden 0 tanesi keşfedildi</span>
+      </div>
+
+      <div class="utility-pill music-pill" role="region" aria-label="Müzik oynatıcı">
+        <button id="music-toggle-btn" class="music-btn" type="button" aria-label="Müziği çal veya duraklat">▶</button>
+        <span id="music-status-label">Müzik</span>
+        <input id="music-volume-slider" class="music-volume" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Ses düzeyi" />
+        <button id="music-mute-btn" type="button" aria-label="Sesi kapat veya aç">🔊</button>
+        <button class="logout-trigger" type="button" aria-label="Çıkış yap" title="Çıkış Yap" style="margin-left:0.25rem;padding:0.28rem 0.65rem;border-radius:999px;background:rgba(84,28,43,0.12);font-size:0.76rem;font-weight:600;color:var(--burgundy);">
+          Çıkış
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="site-nav" aria-label="Bölüm gezintisi">
+      <a class="nav-link active" href="#hero">Ana Sayfa</a>
+      <a class="nav-link" href="#storytelling">Anılar</a>
+      <a class="nav-link" href="#gallery">Fotoğraflar</a>
+      <a class="nav-link" href="#film">Film</a>
+      <a class="nav-link" href="#cake">Pasta</a>
+      <a class="nav-link" href="#letter">Mektup</a>
+      <a class="nav-link" href="#surprises">Sürprizler</a>
+      <a class="nav-link" href="#final">Final</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="hero-badge">03 Aralık 2004 • 22. Yaş Günü</span>
+          <h1 class="hero-title">
+            Bir ömre sığan güzelliklerden, <em>nice güzel yıllara...</em>
+          </h1>
+          <p class="hero-desc">
+            Bugün senin günün Gülsüm. İyi ki doğdun. Senin için gerçek fotoğraflarından ve en sıcak anılarından oluşan özel bir dijital hatıra defteri hazırladık.
+          </p>
+          <div class="hero-actions">
+            <a href="#gift-box-section" class="btn-primary">Hediyeni Aç</a>
+            <a href="#gallery" class="btn-outline">Fotoğraflara Bak</a>
+            <button class="hidden-heart-btn" type="button" data-heart-id="1" aria-label="Gizli kalp 1">♥</button>
+          </div>
+        </div>
+
+        <div class="hero-frame-wrap">
+          <div class="hero-arch">
+            <div class="hero-arch-inner">
+              <img id="hero-portrait-img" src="" alt="Gülsüm 22. yaş günü kutlaması" loading="eager" />
+            </div>
+            <div class="hero-caption-pill">İyi ki doğdun Gülsüm • 22</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D GIFT BOX -->
+    <section id="gift-box-section" class="section-pad gift-section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">İlk Sürpriz</span>
+          <h2 class="section-title">Sana Özel Hediye Kutusu</h2>
+          <p class="section-subtitle">Kurdeleyi çözmek ve sürprizi görmek için kutuya dokun.</p>
+        </div>
+
+        <div class="gift-stage">
+          <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Hediye kutusunu aç">
+            <span class="gift-glow" aria-hidden="true"></span>
+            <span class="gift-lid">
+              <span class="gift-lid-ribbon"></span>
+              <span class="gift-bow"><span></span><span></span></span>
+            </span>
+            <span class="gift-base">
+              <span class="gift-ribbon-v"></span>
+            </span>
+          </button>
+
+          <div id="gift-message-card" class="gift-message-card" aria-live="polite">
+            <p class="eyebrow" style="margin-bottom:0.5rem;">Mutlu Yıllar</p>
+            <h3 style="font-family:var(--font-display);font-size:1.9rem;color:var(--burgundy);margin-bottom:0.5rem;">
+              22. Yaşın Kutlu Olsun Gülsüm!
+            </h3>
+            <p style="color:var(--ink-muted);">
+              Ailenle birlikte gülümsemenin hiç eksilmediği, sağlık, huzur ve güzelliklerle dolu harika bir yıl dileriz. Aşağıda seni bekleyen tüm anıları keşfetmeye hazır mısın?
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY STORYTELLING -->
+    <section id="storytelling" class="section-pad story-section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">Anıların Hikâyesi</span>
+          <h2 class="section-title">Zamanın İçinden Güzel Kareler</h2>
+          <p class="section-subtitle">
+            Her fotoğraf kendi sıcaklığını ve hikâyesini taşır. Gülsüm'ün gülümsemesinden süzülen özel bölümler.
+          </p>
+          <div style="margin-top:0.85rem;">
+            <button class="hidden-heart-btn" type="button" data-heart-id="2" aria-label="Gizli kalp 2">♥</button>
+          </div>
+        </div>
+
+        <div id="chapters-container" class="chapters-stack"></div>
+      </div>
+    </section>
+
+    <!-- CINEMATIC PHOTO GALLERY -->
+    <section id="gallery" class="section-pad gallery-section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">Fotoğraf Koleksiyonu</span>
+          <h2 class="section-title">23 Özel Kare</h2>
+          <p class="section-subtitle">
+            Tüm kareler orijinal halleriyle özenle bir araya getirildi. Büyütmek için dilediğin fotoğrafa dokunabilirsin.
+          </p>
+          <div style="margin-top:0.85rem;">
+            <button class="hidden-heart-btn" type="button" data-heart-id="3" aria-label="Gizli kalp 3">♥</button>
+          </div>
+        </div>
+
+        <div class="gallery-tabs" role="tablist" aria-label="Galeri görünümleri">
+          <button class="tab-btn active" type="button" role="tab" data-gallery-mode="polaroid">Polaroid Galeri</button>
+          <button class="tab-btn" type="button" role="tab" data-gallery-mode="cinematic">Sinematik Tam Ekran</button>
+          <button class="tab-btn" type="button" role="tab" data-gallery-mode="masonry">Anı Duvarı</button>
+          <button class="tab-btn" type="button" role="tab" data-gallery-mode="swipe">Kaydırmalı Anılar</button>
+        </div>
+
+        <div class="gallery-filters" aria-label="Fotoğraf kategorileri">
+          <button class="filter-chip active" type="button" data-filter="all">Tümü (23)</button>
+          <button class="filter-chip" type="button" data-filter="birthday">Doğum Günü</button>
+          <button class="filter-chip" type="button" data-filter="portraits">Portreler</button>
+          <button class="filter-chip" type="button" data-filter="together">Birlikte</button>
+          <button class="filter-chip" type="button" data-filter="outdoors">Doğa &amp; Sokak</button>
+          <button class="filter-chip" type="button" data-filter="special">Özel Anlar</button>
+        </div>
+
+        <div id="gallery-viewport"></div>
+
+        <!-- Special Memories Section -->
+        <div class="section-header-center" style="margin-top:4.5rem;">
+          <span class="eyebrow">Özel Seçki</span>
+          <h3 class="section-title" style="font-size:clamp(1.8rem,4vw,2.8rem);">Her Fotoğrafın Bir Hikâyesi Var</h3>
+          <p class="section-subtitle">
+            Bu alandaki notlar ve başlıklar <code style="font-size:0.85em;">photos.json</code> üzerinden kolayca güncellenebilir.
+          </p>
+        </div>
+        <div id="special-stories-grid" class="stories-grid"></div>
+      </div>
+    </section>
+
+    <!-- CINEMATIC BIRTHDAY MEMORY FILM -->
+    <section id="film" class="section-pad film-section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">Sinematik Hatıra Filmi</span>
+          <h2 class="section-title">GÜLSÜM – 22 YILLIK GÜZEL ANILAR</h2>
+          <p class="section-subtitle">
+            23 özel fotoğrafın, sıcak mesajların ve müziğin buluştuğu sinematik doğum günü filmi.
+          </p>
+        </div>
+
+        <div id="film-player-shell" class="film-player-shell">
+          <!-- Cover Screen -->
+          <div id="film-cover" class="film-cover">
+            <img id="film-cover-bg" src="" alt="" class="film-cover-bg" aria-hidden="true" />
+            <div class="film-cover-overlay"></div>
+            <div class="film-cover-content">
+              <span class="eyebrow" style="color:var(--gold-bright);">25 Sahne • 23 Orijinal Fotoğraf</span>
+              <h3 class="film-cover-title">GÜLSÜM – 22 YILLIK GÜZEL ANILAR</h3>
+              <p class="film-cover-sub">İyi ki doğdun Gülsüm • 03 Aralık</p>
+              <button id="film-start-btn" class="btn-gold film-start-btn" type="button">
+                <span>▶</span> Filmi Başlat
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Film Stage -->
+          <div id="film-stage-wrap" class="film-stage-wrap hidden">
+            <canvas id="film-particles-canvas" class="film-particles-canvas" aria-hidden="true"></canvas>
+            <div id="film-stage" class="film-stage"></div>
+
+            <!-- Player Controls -->
+            <div class="film-controls" role="region" aria-label="Film oynatıcı kontrolleri">
+              <div id="film-progress-track" class="film-progress-track" role="slider" aria-label="Film ilerlemesi" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="film-progress-fill" class="film-progress-fill"></div>
+              </div>
+
+              <div class="film-controls-row">
+                <div class="film-controls-left">
+                  <button id="film-prev-btn" class="film-ctrl-btn" type="button" aria-label="Önceki sahne">⏮</button>
+                  <button id="film-play-btn" class="film-ctrl-btn film-ctrl-primary" type="button" aria-label="Oynat veya duraklat">❚❚</button>
+                  <button id="film-next-btn" class="film-ctrl-btn" type="button" aria-label="Sonraki sahne">⏭</button>
+                  <button id="film-replay-btn" class="film-ctrl-btn" type="button" aria-label="Baştan oynat">↺</button>
+                  <span id="film-scene-counter" class="film-scene-counter">01 / 25</span>
+                </div>
+
+                <div class="film-controls-right">
+                  <a class="film-ctrl-btn" href="exports/gulsum-birthday-film.mp4" download="gulsum-birthday-film.mp4" aria-label="MP4 olarak indir" title="MP4 İndir" style="text-decoration:none;">⬇</a>
+                  <button id="film-mute-btn" class="film-ctrl-btn" type="button" aria-label="Sesi kapat veya aç">🔊</button>
+                  <input id="film-volume-slider" class="film-volume" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Film ses düzeyi" />
+                  <button id="film-fullscreen-btn" class="film-ctrl-btn" type="button" aria-label="Tam ekran">⛶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BIRTHDAY CAKE (22 CANDLES) -->
+    <section id="cake" class="section-pad cake-section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">22 Mum • Bir Dilek</span>
+          <h2 class="section-title">Doğum Günü Pastan</h2>
+          <p class="section-subtitle">
+            22 mumun hepsi senin için yanıyor. İstersen mikrofonla üfleyerek, istersen mumlara veya butona dokunarak söndürebilirsin.
+          </p>
+        </div>
+
+        <div class="cake-stage">
+          <div id="candles-rack" class="candles-rack" aria-label="22 doğum günü mumu"></div>
+          <div class="cake-body" aria-hidden="true">
+            <div class="cake-tier-top"></div>
+            <div class="cake-tier-bottom">İyi ki Doğdun Gülsüm</div>
+          </div>
+          <div class="cake-plate" aria-hidden="true"></div>
+
+          <div class="cake-controls">
+            <button id="blow-mic-btn" class="btn-gold" type="button">Mikrofonla Üfle</button>
+            <button id="blow-manual-btn" class="btn-outline" style="color:var(--ivory);border-color:rgba(213,176,120,0.5);background:rgba(255,255,255,0.08);" type="button">Mumları Üfle</button>
+            <button id="relight-candles-btn" class="btn-outline hidden" style="color:var(--ivory);border-color:rgba(213,176,120,0.5);background:rgba(255,255,255,0.08);" type="button">Mumları Tekrar Yak</button>
+          </div>
+          <p id="mic-status-note" style="margin-top:0.85rem;font-size:0.85rem;color:var(--blush);"></p>
+
+          <div id="cake-wish-box" class="cake-wish-box" aria-live="polite">
+            <h3 style="font-family:var(--font-display);font-size:2rem;color:var(--gold-bright);">Bir dilek tut Gülsüm...</h3>
+            <p style="margin-top:0.45rem;color:var(--ivory);">Yeni yaşın sana mutluluk, sağlık ve huzur getirsin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL LETTER -->
+    <section id="letter" class="section-pad letter-section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">İçten Bir Not</span>
+          <h2 class="section-title">Sana Bir Mektup Var</h2>
+          <p class="section-subtitle">Mührü açmak için zarfa dokun.</p>
+          <div style="margin-top:0.85rem;">
+            <button class="hidden-heart-btn" type="button" data-heart-id="4" aria-label="Gizli kalp 4">♥</button>
+          </div>
+        </div>
+
+        <div class="envelope-stage">
+          <button id="envelope-box" class="envelope-box" type="button" aria-label="Mektup zarfını aç">
+            <span class="envelope-flap"></span>
+            <span class="wax-seal">G</span>
+          </button>
+
+          <article id="letter-paper" class="letter-paper" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECRET SURPRISES & MINI GAMES -->
+    <section id="surprises" class="section-pad surprises-section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">Gizli Sürprizler &amp; Oyunlar</span>
+          <h2 class="section-title">Küçük Sürprizleri Keşfet</h2>
+          <p class="section-subtitle">
+            Sayfanın farklı yerlerine saklanmış 5 kalbi bul ve istersen mini oyunlarla keyifli vakit geçir.
+          </p>
+          <div style="margin-top:0.85rem;">
+            <button class="hidden-heart-btn" type="button" data-heart-id="5" aria-label="Gizli kalp 5">♥</button>
+          </div>
+        </div>
+
+        <div class="hearts-progress-card">
+          <p id="hearts-progress-text" style="font-weight:600;color:var(--burgundy);">5 sürprizden 0 tanesi keşfedildi.</p>
+          <div class="progress-bar-track">
+            <div id="hearts-progress-fill" class="progress-bar-fill"></div>
+          </div>
+          <p id="hearts-unlock-msg" class="hidden" style="margin-top:0.85rem;color:var(--burgundy-soft);font-family:var(--font-editorial);font-style:italic;">
+            Tebrikler! Tüm gizli kalpleri buldun — doğum günü büyüsü tamamlandı!
+          </p>
+        </div>
+
+        <div class="games-arena">
+          <div class="gallery-tabs" role="tablist" aria-label="Mini oyunlar">
+            <button class="tab-btn active" type="button" data-game="catch">1. Kalpleri Yakala</button>
+            <button class="tab-btn" type="button" data-game="memory">2. Hafıza Oyunu</button>
+            <button class="tab-btn" type="button" data-game="balloons">3. Balon Patlatma</button>
+            <button class="tab-btn" type="button" data-game="star">4. Dilek Yıldızı</button>
+          </div>
+          <div id="game-stage" class="game-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CINEMATIC SECTION -->
+    <section id="final" class="final-section">
+      <div class="container" style="position:relative;z-index:2;">
+        <div id="final-sequence-strip" class="final-sequence-strip"></div>
+        <h2 class="final-headline">İyi ki doğdun Gülsüm!</h2>
+        <p class="final-sub">22. yaşın kutlu olsun.</p>
+        <p class="final-wish">
+          Hayatının her günü bugünkü kadar güzel olsun. Yeni yaşın sana mutluluk, sağlık, huzur ve birbirinden güzel anılar getirsin. Nice mutlu, sağlıklı ve huzurlu yaşlara!
+        </p>
+        <button id="replay-opening-btn" class="btn-gold" type="button">Açılışı Tekrar İzle</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+    <button id="lightbox-close-btn" class="lightbox-close" type="button" aria-label="Kapat">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-meta">
+        <p id="lightbox-title" style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-bright);"></p>
+        <p id="lightbox-caption" style="font-size:0.95rem;color:var(--blush);margin-top:0.25rem;"></p>
+        <div style="display:flex;gap:0.75rem;justify-content:center;margin-top:0.85rem;">
+          <button id="lightbox-prev-btn" class="circle-btn" type="button" aria-label="Önceki fotoğraf">←</button>
+          <span id="lightbox-counter" style="align-self:center;font-size:0.85rem;">1 / 23</span>
+          <button id="lightbox-next-btn" class="circle-btn" type="button" aria-label="Sonraki fotoğraf">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN HEART SURPRISE MODAL -->
+  <div id="surprise-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Gizli sürpriz">
+    <div class="surprise-modal-card">
+      <p class="eyebrow" style="margin-bottom:0.65rem;">Gizli Sürpriz</p>
+      <img id="surprise-modal-img" src="" alt="" class="hidden" />
+      <h3 id="surprise-modal-title" style="font-family:var(--font-display);font-size:1.9rem;color:var(--burgundy);"></h3>
+      <p id="surprise-modal-body" style="margin-top:0.65rem;color:var(--ink-muted);"></p>
+      <button id="surprise-modal-close" class="btn-primary" style="margin-top:1.35rem;" type="button">Harika!</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <script src="js/particles.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/opening.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/film.js" defer></script>
+  <script src="js/cake.js" defer></script>
+  <script src="js/letter.js" defer></script>
+  <script src="js/surprises.js" defer></script>
+  <script src="js/games.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
+

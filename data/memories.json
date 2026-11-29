@@ -1,0 +1,50 @@
+{
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "number": "BÖLÜM 01",
+      "title": "Güzel Bir Hikâyenin Başlangıcı",
+      "subtitle": "Gülümsemelerin ve en içten anların izinde",
+      "description": "Her karede ayrı bir sıcaklık, her bakışta ayrı bir zarafet taşıyan güzel anılar.",
+      "photoIds": ["memory-003", "memory-006", "memory-018"],
+      "theme": "ivory"
+    },
+    {
+      "id": "chapter-2",
+      "number": "BÖLÜM 02",
+      "title": "Gülümseten Kareler",
+      "subtitle": "Birlikte paylaşılan güzel zamanlar",
+      "description": "Yan yana olmanın değerini hatırlatan, samimiyetiyle iç ısıtan kareler.",
+      "photoIds": ["memory-002", "memory-009", "memory-010"],
+      "theme": "blush"
+    },
+    {
+      "id": "chapter-3",
+      "number": "BÖLÜM 03",
+      "title": "Birbirinden Güzel Anılar",
+      "subtitle": "Renklerin, çiçeklerin ve doğanın içinde",
+      "description": "Sokakların, gökyüzünün ve çiçeklerin eşlik ettiği unutulmaz anlar.",
+      "photoIds": ["memory-021", "memory-022", "memory-019", "memory-023"],
+      "theme": "ivory"
+    },
+    {
+      "id": "chapter-4",
+      "number": "BÖLÜM 04",
+      "title": "Küçük Mutluluklar",
+      "subtitle": "Gündelik hayatın en güzel detayları",
+      "description": "Bir fincan kahve, bir buket gül ya da sıcacık bir kucaklama...",
+      "photoIds": ["memory-008", "memory-013", "memory-016", "memory-004"],
+      "theme": "burgundy"
+    },
+    {
+      "id": "chapter-5",
+      "number": "BÖLÜM 05",
+      "title": "Bugün, Senin Günün",
+      "subtitle": "03 Aralık • 22. Yaş Günün Kutlu Olsun",
+      "description": "22 mumun ışığında, nice mutlu, sağlıklı ve huzurlu yıllara Gülsüm.",
+      "photoIds": ["memory-001", "memory-014", "memory-017"],
+      "theme": "dark"
+    }
+  ]
+}
+

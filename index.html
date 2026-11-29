@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gülsüm • Özel Giriş</title>
+  <meta name="theme-color" content="#541C2B" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <main class="login-view">
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="login-crest" aria-hidden="true">G</div>
+      <p class="countdown-kicker" style="margin-bottom:0.5rem;">Özel Aile Sürprizi</p>
+      <h1 id="login-heading" class="login-title">Gülsüm • 22</h1>
+      <p class="login-subtitle">Devam etmek için lütfen giriş şifresini girin.</p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <label for="login-password" class="sr-only">Giriş şifresi</label>
+        <div class="login-input-wrap">
+          <input
+            id="login-password"
+            class="login-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="current-password"
+            placeholder="Şifre"
+            required
+          />
+          <button id="toggle-pw-btn" class="login-pw-toggle" type="button" aria-label="Şifreyi göster veya gizle">
+            👁
+          </button>
+        </div>
+
+        <p id="login-feedback" class="login-feedback hidden" role="alert" aria-live="polite"></p>
+
+        <button id="login-submit-btn" class="btn-gold login-submit" type="submit">
+          Giriş Yap
+        </button>
+      </form>
+
+      <p class="login-footnote">
+        Güvenlik için en fazla 3 hatalı deneme hakkı vardır.
+      </p>
+    </section>
+  </main>
+
+  <script src="js/login.js" defer></script>
+</body>
+</html>

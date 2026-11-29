@@ -1,0 +1,92 @@
+@keyframes flicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.08, 0.95) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95, 1.06) rotate(-1deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(201, 135, 152, 0.45);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 10px rgba(201, 135, 152, 0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+/* Balloon & Catch Game Animations */
+.game-floating-heart,
+.game-balloon {
+  position: absolute;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.15s ease;
+}
+
+.game-floating-heart:active,
+.game-balloon:active {
+  transform: scale(1.25);
+}
+
+.wish-star-btn {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 202, 150, 0.35) 0%, rgba(84, 28, 43, 0.1) 70%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+  color: var(--gold);
+  box-shadow: 0 0 42px rgba(213, 176, 120, 0.55);
+  transition: transform 0.35s ease;
+}
+
+.wish-star-btn:hover {
+  transform: scale(1.12) rotate(12deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
