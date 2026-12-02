@@ -1,110 +1,113 @@
 (() => {
   const form = document.getElementById('login-form');
   const input = document.getElementById('login-password');
-  const toggleBtn = document.getElementById('toggle-pw-btn');
+  const toggle = document.getElementById('toggle-pw-btn');
   const feedback = document.getElementById('login-feedback');
-  const submitBtn = document.getElementById('login-submit-btn');
+  const button = document.getElementById('login-submit-btn');
 
-  let lockTimer = null;
+  const PASSWORD = '2004';
+  const ATTEMPTS_KEY = 'gulsum_attempts';
+  const LOCK_KEY = 'gulsum_lock';
+  const LOCK_TIME = 15 * 60 * 1000;
+  let timer;
 
-  function showMessage(text, isError = true) {
+  function message(text, error = true) {
     if (!feedback) return;
     feedback.textContent = text;
     feedback.classList.remove('hidden');
-    feedback.style.color = isError ? '#FCA5A5' : '#6EE7B7';
+    feedback.style.color = error ? '#FCA5A5' : '#6EE7B7';
   }
 
-  function startLockCountdown(seconds) {
-    if (lockTimer) clearInterval(lockTimer);
-    let remaining = Math.max(1, Math.floor(seconds));
-    if (submitBtn) submitBtn.disabled = true;
-    if (input) input.disabled = true;
+  function lockCountdown() {
+    clearInterval(timer);
 
-    const render = () => {
-      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
-      const s = String(remaining % 60).padStart(2, '0');
-      showMessage(`Çok fazla hatalı deneme. Lütfen ${m}:${s} sonra tekrar deneyin.`, true);
-      if (remaining <= 0) {
-        clearInterval(lockTimer);
-        if (submitBtn) submitBtn.disabled = false;
+    function update() {
+      const left = Math.max(
+        0,
+        Number(localStorage.getItem(LOCK_KEY) || 0) - Date.now()
+      );
+
+      if (left <= 0) {
+        clearInterval(timer);
+        localStorage.removeItem(LOCK_KEY);
+        localStorage.removeItem(ATTEMPTS_KEY);
+        if (button) button.disabled = false;
         if (input) input.disabled = false;
         feedback?.classList.add('hidden');
-      }
-      remaining -= 1;
-    };
-
-    render();
-    lockTimer = setInterval(render, 1000);
-  }
-
-  toggleBtn?.addEventListener('click', () => {
-    if (!input) return;
-    input.type = input.type === 'password' ? 'text' : 'password';
-  });
-
-  async function checkExistingSession() {
-    try {
-      const res = await fetch('/api/auth/status', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data.authenticated) {
-        window.location.replace('/app.html');
         return;
       }
-      if (data.blocked && data.retryAfterSeconds > 0) {
-        startLockCountdown(data.retryAfterSeconds);
-      }
-    } catch {
-      // Ignore transient network check errors
+
+      if (button) button.disabled = true;
+      if (input) input.disabled = true;
+
+      const seconds = Math.ceil(left / 1000);
+      const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const secs = String(seconds % 60).padStart(2, '0');
+
+      message(`Çok fazla hatalı deneme. ${minutes}:${secs} sonra tekrar deneyin.`);
     }
+
+    update();
+    timer = setInterval(update, 1000);
   }
 
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  if (sessionStorage.getItem('gulsum_access') === 'true') {
+    window.location.replace('app.html');
+    return;
+  }
+
+  if (Number(localStorage.getItem(LOCK_KEY) || 0) > Date.now()) {
+    lockCountdown();
+  }
+
+  toggle?.addEventListener('click', () => {
+    if (input) {
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (Number(localStorage.getItem(LOCK_KEY) || 0) > Date.now()) {
+      lockCountdown();
+      return;
+    }
+
+    if (localStorage.getItem(LOCK_KEY)) {
+      localStorage.removeItem(LOCK_KEY);
+      localStorage.removeItem(ATTEMPTS_KEY);
+    }
+
     const password = input?.value?.trim() || '';
+
     if (!password) {
-      showMessage('Lütfen şifreyi girin.', true);
+      message('Lütfen şifreyi girin.');
       input?.focus();
       return;
     }
 
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Kontrol ediliyor...';
+    if (password === PASSWORD) {
+      sessionStorage.setItem('gulsum_access', 'true');
+      localStorage.removeItem(ATTEMPTS_KEY);
+      localStorage.removeItem(LOCK_KEY);
+      message('Giriş başarılı, yönlendiriliyorsunuz...', false);
+      window.location.href = 'app.html';
+      return;
     }
 
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
-      });
+    const attempts =
+      Number(localStorage.getItem(ATTEMPTS_KEY) || 0) + 1;
 
-      const data = await res.json().catch(() => ({}));
+    localStorage.setItem(ATTEMPTS_KEY, String(attempts));
 
-      if (res.ok && data.authenticated) {
-        showMessage('Giriş başarılı, yönlendiriliyorsunuz...', false);
-        window.location.replace('/app.html');
-        return;
-      }
-
-      if (res.status === 429 || data.blocked) {
-        startLockCountdown(data.retryAfterSeconds || 900);
-      } else {
-        showMessage(data.error || 'Hatalı şifre.', true);
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    } catch {
-      showMessage('Bağlantı hatası oluştu. Lütfen tekrar deneyin.', true);
-      if (submitBtn) submitBtn.disabled = false;
-    } finally {
-      if (submitBtn && !submitBtn.disabled) {
-        submitBtn.textContent = 'Giriş Yap';
-      } else if (submitBtn) {
-        submitBtn.textContent = 'Giriş Yap';
-      }
+    if (attempts >= 3) {
+      localStorage.setItem(LOCK_KEY, String(Date.now() + LOCK_TIME));
+      lockCountdown();
+    } else {
+      message(`Hatalı şifre. Kalan deneme hakkı: ${3 - attempts}`);
+      if (input) input.value = '';
+      input?.focus();
     }
   });
-
-  document.addEventListener('DOMContentLoaded', checkExistingSession);
 })();

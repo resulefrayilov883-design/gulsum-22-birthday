@@ -116,14 +116,11 @@
     });
   }
 
-  function initLogoutButtons() {
+    function initLogoutButtons() {
     document.querySelectorAll('.logout-trigger').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        try {
-          await fetch('/api/auth/logout', { method: 'POST' });
-        } finally {
-          window.location.replace('/');
-        }
+      btn.addEventListener('click', () => {
+        sessionStorage.removeItem('gulsum_access');
+        window.location.replace('index.html');
       });
     });
   }
